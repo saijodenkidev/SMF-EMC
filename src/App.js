@@ -1,24 +1,30 @@
-import logo from './logo.svg';
+import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import AirDetailPage from "./routes/air_detail";
+import AirTestPage from "./routes/air_test";
+import AirSuggestionPage from "./routes/air_suggestion";
+import { AirDeatilContext } from "./components/air_detail_context";
+
 import './App.css';
 
 function App() {
+  const [airDeatil, setAirDetail] = useState()
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AirDeatilContext.Provider value={{airDeatil, setAirDetail}}>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<AirDetailPage page={"air_detail"}/>}/>
+
+        <Route path="/air_detail" element={<AirDetailPage page={"air_detail"}/>}/>
+
+        <Route path="/air_test" element={<AirTestPage page={"air_test"}/>}/>
+
+        <Route path="/air_suggestion" element={<AirSuggestionPage page={"air_suggestion"}/>}/>
+
+        {/* <Route path="*" element={<NotFound />} /> */}
+      </Routes>
+    </BrowserRouter>
+    </AirDeatilContext.Provider>
   );
 }
 

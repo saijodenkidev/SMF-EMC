@@ -1,38 +1,1092 @@
-.App {
+@font-face {
+  font-family: "SukhumvitSet-Bold";
+  src: url(assets/fonts/SukhumvitSet-Bold.ttf) format("opentype");
+}
+
+@font-face {
+  font-family: "SukhumvitSet-SemiBold";
+  src: url(assets/fonts/SukhumvitSet-SemiBold.ttf) format("opentype");
+}
+
+@font-face {
+  font-family: "SukhumvitSet-Medium";
+  src: url(assets/fonts/SukhumvitSet-Medium.ttf) format("opentype");
+}
+
+@font-face {
+  font-family: "SukhumvitSet-Thin";
+  src: url(assets/fonts/SukhumvitSet-Thin.ttf) format("opentype");
+}
+
+@font-face {
+  font-family: "SukhumvitSet-Light";
+  src: url(assets/fonts/SukhumvitSet-Light.ttf) format("opentype");
+}
+
+body {
+  width: 100%;
+}
+
+body::-webkit-scrollbar {
+  width: 7px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(204, 204, 204, 0.5);
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+  background: #F4F5F7;
+}
+
+.error-input {
+  font-family: "SukhumvitSet-Medium";
+  font-size: 14px;
+  margin-top: 5px;
+  color: #b31117;
+  margin-bottom: 0;
+}
+
+/* .login-input-container.error-input {
+  border: 1px solid #b31117;
+} */
+
+.input-label {
+  font-family: "SukhumvitSet-SemiBold";
+  font-size: 16px;
+}
+
+.form-title {
+  font-size: 28px;
+  font-family: "SukhumvitSet-SemiBold";
+}
+
+/* .modal-title {
+  text-align: center;
+  font-family: "SukhumvitSet-SemiBold";
+}
+
+.modal-des {
+  font-family: "SukhumvitSet-Medium";
+}
+
+.modal-btn {
+  background-color: #b31117;
+  border: none;
+  font-family: "SukhumvitSet-Medium";
+  color: #ffffff;
+  padding: 5px 15px;
+  border-radius: 6px;
+} */
+
+.form-container {
+  width: 800px;
+  border-radius: 20px;
+  border: 4px solid #ffffff;
+  background: linear-gradient(
+    to top,
+    rgba(204, 204, 204, 0.1) 0%,
+    #ffffff 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+@media only screen and (min-width: 576px) {
+  .login-container {
+    width: 450px;
+  }
+
+  .login-logo {
+    height: 160px;
+  }
+
+  .login-shadow {
+    width: 700px;
+  }
+}
+
+/* ------------------- Nav ------------------- */
+.nav-container {
+  position: fixed;
+  /* top: 0; */
+  left: 0;
+  width: 280px;
+  height: 100%;
+  background: #ffffff;
+  display: none;
+}
+
+.main-bg {
+  height: 100%;
+  padding-bottom: 25px;
+  min-height: 100vh;
+}
+
+.nav-logo {
+  width: 100%;
+  cursor: pointer;
+}
+
+.nav-btn {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 10px 25px;
+  position: relative;
+  /* cursor: pointer; */
+}
+
+/* .nav-btn:hover,
+.nav-btn:hover > .nav-bottom-border {
+  background: linear-gradient(to right, #cccccc 0%, #ffffff 100%);
+} */
+
+.nav-icon {
+  height: 25px;
+  padding-right: 8px;
+}
+
+.nav-text {
+  font-family: "SukhumvitSet-SemiBold";
+  font-size: 18px;
+  color: #000000;
+  margin-bottom: 0;
+}
+
+.nav-active > .nav-text {
+  color: #ffffff;
+}
+
+.nav-btn:hover > .nav-text {
+  color: #15314B;
+}
+
+/* .nav-btn:hover > .nav-icon {
+  filter: grayscale(0) !important;
+} */
+
+.chevron {
+  position: absolute;
+  right: 10px;
+}
+
+.chevron::after {
+  position: relative;
+  top: -2pt;
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 0.15em solid black;
+  border-top: 0.15em solid black;
+  transform: rotate(45deg);
+  margin-right: 0.5em;
+}
+
+.nav-active > .chevron::after,
+.nav-btn:hover > .chevron::after {
+  border-right: 0.15em solid #b31117;
+  border-top: 0.15em solid #b31117;
+}
+
+.nav-btn-container {
+  margin-top: 50px;
+  max-height: 70%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.nav-btn-container::-webkit-scrollbar {
+  width: 0;
+}
+
+.nav-bottom-border {
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  width: 260px;
+  background: #cccccc;
+}
+
+.nav-active,
+.nav-active > .nav-bottom-border {
+  background: #15314B;
+}
+
+.nav-sub-container {
+  padding: 0 15px;
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+  color: #000000;
+  max-height: 250px;
+  overflow-y: auto;
+  transition: max-height 0.5s ease-out;
+  background: linear-gradient(to right, #cccccc 0%, #ffffff 100%);
+}
+
+.nav-sub-container > div {
+  font-family: "SukhumvitSet-SemiBold";
+}
+
+.nav-sub-container > div:hover {
+  color: #b31117;
+}
+
+.nav-sub-container::-webkit-scrollbar {
+  width: 0;
+}
+
+.nav-sub-container div {
+  padding: 10px 0 10px 15px;
+  border-bottom: 1px solid #cccccc;
+  cursor: pointer;
+  margin-left: 35px;
+  font-size: 14px;
+}
+
+.nav-sub-container div:last-child {
+  border-bottom: 0px;
+}
+
+@media only screen and (min-width: 1200px) {
+  .nav-container {
+    display: block;
+  }
+
+  .main-bg {
+    /* padding-bottom: 100px; */
+    padding-bottom: 50px;
+  }
+}
+
+/* ------------------- Header ------------------- */
+
+.header {
+  /* background: #ffffff; */
+  /* width: calc(100% - 200px);
+  margin-left: 200px; */
+  width: 100%;
+  display: flex;
+  z-index: 2;
+  position: fixed;
+  top: 0;
+  background-color: #475F76;
+  height: 70px;
+  box-shadow: 0px 7px 5px 0px rgba(204, 204, 204, 0.75);
+  -webkit-box-shadow: 0px 7px 5px 0px rgba(204, 204, 204, 0.75);
+  -moz-box-shadow: 0px 7px 5px 0px rgba(204, 204, 204, 0.75);
+}
+
+.header-xs {
+  background: #475F76;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid rgba(135, 135, 135, 0.35);
+  z-index: 2;
+  position: fixed;
+  top: 0;
+}
+
+.header-xs > img {
+  height: 28px;
+}
+
+.menu-btn {
+  position: absolute;
+  left: 15px;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  margin-right: 0 !important;
+}
+
+.header-title {
+  font-family: "SukhumvitSet-SemiBold";
+  color: #ffffff;
+}
+
+.header-name {
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+}
+
+.menu-container {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.25);
+  z-index: 9999;
+  transition: visibility 0.3s linear, opacity 0.3s linear;
+  position: fixed;
+  top: 53px;
+}
+
+.menu-list {
+  border-bottom: 1px solid rgba(135, 135, 135, 0.35);
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+  padding-left: 15px;
+  background-color: #ffffff;
+  position: relative;
+}
+
+.menu-list > .chevron {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-list-container {
+  transition: max-height 0.5s ease-out, visibility 0.3s linear;
+  max-height: 100%;
+}
+
+.nav-list-container > div {
+  border-bottom: 1px solid rgba(135, 135, 135, 0.35);
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+  padding-left: 3%;
+  background-color: #ffffff;
+  position: relative;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+@media only screen and (min-width: 1200px) {
+  .header {
+    display: block;
+  }
+}
+
+#loading-modal > .modal-content {
+  background-color: transparent !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-color: transparent !important;
+}
+
+.loader {
+  border: 12px solid #e6e6e6;
+  border-top: 12px solid #b31117;
+  border-radius: 50%;
+  width: 40vw;
+  height: 40vw;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .body-container {
+    /* width: calc(100% - 250px); */
+    margin-left: 280px;
+  }
+
+  .map-container {
+    height: 400px;
+  }
+
+  .loader {
+    width: 10vw;
+    height: 10vw;
+  }
+}
+
+.temp-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-family: "SukhumvitSet-Medium";
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.temp-panel.disabled {
+  opacity: 0.25;
+}
+
+.temp-panel > span {
+  font-size: 22px;
+  margin-top: -10px;
+}
+
+.arrow-up {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 12px solid #b31117;
+  cursor: pointer;
+}
+
+.arrow-down {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 12px solid #b31117;
+  cursor: pointer;
+}
+
+/* ------------------- Product ------------------- */
+.product-container {
+  background-color: #ffffff;
+  border-radius: 6px;
+  border: 0.5px solid rgba(135, 135, 135, 0.35);
+  height: 110px;
+}
+
+.product-date-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+}
+
+.product-date-label {
+  font-family: "SukhumvitSet-Bold";
+  font-size: 16px;
+}
+.product-date {
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+}
+
+.warranty-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.warranty-add-btn {
+  background: #e6e6e6;
+  height: 70px;
+  width: 70px;
+  border-radius: 8px;
+  font-family: "SukhumvitSet-SemiBold";
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 62px;
+  cursor: pointer;
+}
+
+.dashboard-image-container.product > img {
+  width: 80%;
+  height: auto;
+  max-height: 115px;
+}
+
+@media only screen and (min-width: 576px) {
+  .dashboard-image-container.product > img {
+    height: 60%;
+    width: auto;
+  }
+
+  .product-container {
+    height: 125px;
+  }
+}
+
+@media only screen and (min-width: 922px) {
+  .dashboard-product-name-container.product {
+    border-left: 5px solid #b31117;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .dashboard-image-container.product > img {
+    width: auto;
+    height: 85%;
+  }
+
+  .product-container {
+    height: 170px;
+  }
+}
+/* ------------------- header ------------------- */
+
+.header-page-container {
+  /* background-color: #ffffff; */
+  background-color: #DBDFE1;
+  height: 100%;
+  /* min-height: 80vh; */
+  /* border-radius: 6px;
+  border: 0.5px solid rgba(135, 135, 135, 0.35); */
+  position: relative;
+}
+
+/* ------------------- Error ------------------- */
+.table-container {
+  /* background-color: #ffffff; */
+  height: 100%;
+  /* min-height: 80vh; */
+  /* border-radius: 6px; */
+  /* border: 0.5px solid rgba(135, 135, 135, 0.35); */
+  position: relative;
+}
+
+.table-container-title {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+}
+
+.table-container-title h5 {
+  font-family: "SukhumvitSet-Bold";
+  font-size: 18px;
+  color: #46566B;
+  word-break: break-all;
+  max-width: 85%;
+}
+
+.table-bordered{
+  border: 0.5px solid rgba(255, 255, 255, 0.35);
+}
+
+#report-open {
+  top: -2px;
+  right: -10px;
+}
+
+#report-open-indoor {
+  right: 10px;
+  top: 2px;
+}
+
+.data-table > tbody {
+  border-top: none !important;
+  border-color: #748291;
+}
+
+.data-table th {
+  background: #475F76 !important;
+  height: 35px;
+  border-bottom: 0px;
+  color: #ffffff !important;
+  max-width: 100%;
+  white-space: nowrap;
+  text-align: center;
+  font-family: "SukhumvitSet-Medium";
+  font-size: 14px;
+}
+
+.data-table td {
+  height: 35px;
+  border-bottom: 0px;
+  max-width: 100%;
+  white-space: nowrap;
+  text-align: center;
+  font-family: "SukhumvitSet-Medium";
+  font-size: 1rem;
+  color: #475F76 !important;
+}
+
+.data-table td:first-child {
+  background-color: #C6D1D8;
+  color: #ffffff !important;
+}
+
+.data-table th:first-child {
+  border-color: #ffffff;
+}
+
+.data-table th:nth-child(5) {
+  background-color: #203D57 !important;;
+}
+
+/* .data-table tr:nth-child(even),
+.data-table tr:nth-child(even) > td {
+  background-color: #f3f2f2 !important;
+}
+
+.data-table tr:nth-child(odd),
+.data-table tr:nth-child(odd) > td {
+  background-color: #fffefe !important;
+} */
+
+.pagination {
+  flex-wrap: wrap;
+}
+
+.pagination-container {
+  height: fit-content;
+}
+
+.page-link {
+  color: #15314B !important;
+  cursor: pointer;
+}
+
+.page-link:hover {
+  color: #ffffff !important;
+  background: #15314B !important;
+}
+
+.page-item.active .page-link {
+  color: #ffffff !important;
+  background-color: #15314B !important;
+  border-color: #15314B !important;
+}
+
+.table-overflow {
+  overflow-x: auto;
+  position: relative;
+}
+
+.table-overflow::-webkit-scrollbar {
+  height: 7px;
+}
+
+.table-overflow::-webkit-scrollbar-thumb {
+  background: rgba(204, 204, 204, 0.5);
+}
+
+.table-overflow::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+.error-icon {
+  width: auto;
+  height: 30px;
+}
+
+@media only screen and (min-width: 576px) {
+  #report-open {
+    right: -20px;
+  }
+
+  #report-open-indoor {
+    right: 80px;
+  }
+
+  .table-container-title h5 {
+    font-size: 30px;
+    max-width: 100%;
+  }
+
+  #setting-filter-container {
+    right: -30px !important;
+  }
+
+  #power-dropdown {
+    right: 10px;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .table-container-title h5 {
+    font-size: 36px;
+  }
+
+  #report-open {
+    top: 4px;
+  }
+
+  #report-open-indoor {
+    right: -25px;
+  }
+
+  .error-icon {
+    height: 45px;
+  }
+
+  .table-container-title h5 {
+    max-width: 100%;
+  }
+
+  #setting-filter-container {
+    top: 45px !important;
+  }
+}
+
+/* ------------------- Report ------------------- */
+.report-time {
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+}
+
+.export-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  border: none;
+  background-color: #b31117;
+  color: #ffffff;
+  display: flex;
+  justify-items: center;
+  align-items: center;
+  font-family: "SukhumvitSet-SemiBold";
+  font-size: 12px;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+#power-report {
+  padding-top: 105px;
+}
+
+.total-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: "SukhumvitSet-SemiBold";
+  background-color: #ffffff;
+  border-radius: 6px;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  border: 0.5px solid rgba(135, 135, 135, 0.35);
+  height: 100%;
+}
+
+.bill-note {
+  font-size: 12px;
+  color: #b31117;
+  font-family: "SukhumvitSet-Medium";
+}
+
+@media only screen and (min-width: 1200px) {
+  .export-btn {
+    right: 2rem;
+  }
+
+  .sticky-col {
+    position: sticky;
+    min-width: 100px;
+    max-width: 300px !important;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  #power-report {
+    padding-top: 0;
+  }
+}
+
+/* ------------------- Setting ------------------- */
+.form-select,
+.form-control,
+.form-check-label {
+  font-family: "SukhumvitSet-Medium";
+}
+
+.setting-title {
+  font-size: 22px;
+  font-family: "SukhumvitSet-SemiBold";
+}
+
+.room-img-front {
+  background: transparent;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+}
+
+.handle {
+  cursor: pointer !important;
+}
+
+.drag-ac {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  position: absolute;
+  top: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.form-control {
+  font-family: "SukhumvitSet-Medium";
+}
+
+.modal-btn-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.modal-btn-container > button {
+  width: 100px;
+  border-radius: 6px;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn.active:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: 1px solid #ced4da !important;
+}
+
+.modal-btn-container > button:first-child {
+  background: #ffffff;
+  border: 1px solid #b31117;
+  color: #b31117;
+  font-family: "SukhumvitSet-Medium";
+}
+
+.modal-btn-container > button:last-child {
+  background: #b31117;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-family: "SukhumvitSet-Medium";
+}
+
+.search-btn,
+.clear-btn {
+  height: 38px;
+  background: #15314B;
+  border: 2px solid #15314B;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: "SukhumvitSet-Medium";
+  padding: 0 15px;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.clear-btn {
+  background-color: #ffffff;
+  color: #15314B;
+}
+
+/* ------------------- Error 404 ------------------- */
+.body-container > .not-found-container {
+  min-height: calc(100vh - 100px);
+  align-items: center;
+  display: flex;
+}
+
+.not-found-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.not-found-form-container {
+  width: 85%;
+  height: 60vh;
+  border-radius: 20px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 10px 10px 64px 0px rgba(0, 0, 0, 0.25);
+  -webkit-box-shadow: 10px 10px 64px 0px rgba(0, 0, 0, 0.25);
+  -moz-box-shadow: 10px 10px 64px 0px rgba(0, 0, 0, 0.25);
+}
+
+.not-found-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 80%;
+  height: 80%;
+  border-radius: 100%;
+  position: relative;
+}
+
+.page-not-found-image {
+  width: 60%;
+  height: auto;
+}
+
+.page-not-found-message-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  flex-direction: column;
+}
+
+.not-found-title {
+  font-family: "SukhumvitSet-Medium";
+  color: #b31117;
+  font-size: 46px;
+  margin-bottom: 0px;
+}
+
+.not-found-sub-title {
+  font-family: "SukhumvitSet-Bold";
+  color: #000000;
+  font-size: 16px;
+}
+
+.not-found-text {
+  font-family: "SukhumvitSet-Light";
+  color: rgba(153, 153, 153, 0.75);
+  font-size: 14px;
+}
+
+.homepage-btn {
+  background-color: #b31117 !important;
+  border-color: #b31117 !important;
+  font-family: "SukhumvitSet-Medium" !important;
+}
+
+@media only screen and (min-width: 576px) {
+  .not-found-form-container {
+    width: 65%;
+  }
+
+  .page-not-found-image {
+    width: 50%;
+  }
+}
+
+@media only screen and (min-width: 922px) {
+  .not-found-title {
+    font-size: 72px;
+  }
+
+  .not-found-sub-title {
+    font-size: 22px;
+  }
+
+  .not-found-text {
+    font-size: 20px;
+  }
+}
+
+@media only screen and (min-width: 1200px) {
+  .page-not-found-image {
+    width: 80%;
+  }
+}
+
+/* Maintenance */
+
+.remove-image {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  height: 20px;
+  width: 20px;
+  z-index: 1;
+}
+
+/* ------------------- Filter ------------------- */
+.filter-container {
+  background-color: #ffffff;
+  border-radius: 15px;
+  /* display: flex; */
+  column-gap: 0.75rem;
+  padding: 0 1.25rem 0;
+}
+.form-group {
+  flex: 1;
+  position: relative;
+}
+.from-label {
+  /* position: absolute; */
+  color: #46566B;
+  /* background-color: #ffffff; */
+  /* top: -13px; */
+  /* left: 15px;
+  padding: 0 8px;
+  font-size: 16px; */
+  font-family: "SukhumvitSet-SemiBold";
+  margin-bottom: 0.5rem;
+  /* z-index: 1; */
+  font-size: 20px !important;
+}
+.input-search {
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+  padding: 8px 13px;
+  flex: 1;
+  border-color: rgba(115, 115, 115, 0.75);
+  color: #737373 !important;
+}
+.input-data {
+  font-family: "SukhumvitSet-Medium";
+  font-size: 16px;
+  padding: 8px 13px;
+  flex: 1;
+  border: none !important;
+  color: #46566B !important;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: inherit;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border-color: rgba(115, 115, 115, 0.75);
+}
+.search-btn,
+.clear-btn {
+  border-color: #46566B !important;
+  background-color: #46566B !important;
+  color: #ffffff !important;
+  font-family: "SukhumvitSet-SemiBold" !important;
+  font-size: 16px;
+}
+.clear-btn {
+  background-color: #ffffff !important;
+  color: #15314B !important;
+}
+
+.table-title-container{
+  border-radius: 50px; 
+  border: 1px solid rgba(135, 135, 135, 0.35);
+  /* background-color: #F7F7F9; */
+  background-color: #ffffff;
+  max-width: 440px;
+  color: #46566B !important;
+  font-family: "SukhumvitSet-SemiBold" !important;
+  font-size: 24px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.table-subtitle-container{
+  color: #46566B !important;
+  font-family: "SukhumvitSet-SemiBold" !important;
+  font-size: 24px;
+  text-align: start;
 }

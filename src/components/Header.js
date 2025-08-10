@@ -20,7 +20,7 @@ const Header = () => {
         <Row className="header-row mx-0">
           <Col xs={9}>
             <h3 className="header-title px-4">
-              { "Smart Lab IoT Tester and AI Software for Calorie Meter Room" }
+              { "Smart Lab IoT Tester and AI Software for EMC" }
             </h3>
           </Col>
           <Col>

@@ -573,6 +573,12 @@ body::-webkit-scrollbar-thumb:hover {
   max-width: 85%;
 }
 
+.subtitle-header {
+  font-family: "SukhumvitSet-Medium" !important;
+  font-size: 18px;
+  color: #46566B;
+}
+
 .table-bordered{
   border: 0.5px solid rgba(255, 255, 255, 0.35);
 }
@@ -834,6 +840,8 @@ body::-webkit-scrollbar-thumb:hover {
 
 .form-control {
   font-family: "SukhumvitSet-Medium";
+  border: none !important;
+  background-color: transparent !important;
 }
 
 .modal-btn-container {
@@ -1023,14 +1031,15 @@ body::-webkit-scrollbar-thumb:hover {
   flex: 1;
   position: relative;
 }
-.from-label {
+.form-label {
   /* position: absolute; */
-  color: #46566B;
-  /* background-color: #ffffff; */
+  color: #ffffff;
+  background-color: #486076;
+  border-radius: 6px; 
+  border: 1px solid rgba(135, 135, 135, 0.35);
   /* top: -13px; */
-  /* left: 15px;
-  padding: 0 8px;
-  font-size: 16px; */
+  /* left: 15px;*/
+  /* padding: 0 8px; */
   font-family: "SukhumvitSet-SemiBold";
   margin-bottom: 0.5rem;
   /* z-index: 1; */
@@ -1089,4 +1098,179 @@ body::-webkit-scrollbar-thumb:hover {
   font-family: "SukhumvitSet-SemiBold" !important;
   font-size: 24px;
   text-align: start;
+}
+
+.img-container {
+  position: relative;
+  width: 100%;
+  /* min-height: 1200px; */
+  /* max-width: 800px; ปรับขนาดได้ */
+  /* aspect-ratio: 16 / 9; /* รักษาสัดส่วนของรูป */
+  margin: auto;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay-input {
+  position: absolute;
+  /*top: 49%;  เปอร์เซ็นต์ของความสูงรูป */
+  /* left: calc(100px + 15%); เปอร์เซ็นต์ของความกว้างรูป */
+  transform: translate(-50%, -50%);
+  /* padding: 8px 12px; */
+  font-size: 1rem;
+  width: 220px !important;
+  display: flex;
+  border-radius: 5px;
+  border: 1px solid #C9E4CD;
+  background-color: #F5F7F7 !important;
+}
+
+.input-cx1{
+  top: 49%; /* เปอร์เซ็นต์ของความสูงรูป */
+  left: calc(80px + 15%); /* เปอร์เซ็นต์ของความกว้างรูป */
+}
+
+.input-cx2{
+  top: 49%;
+  right: calc(-80px + 3%);
+}
+
+.input-l1{
+  top: 15%;
+  left: calc(10px + 42%); 
+}
+
+.input-cy1{
+  top: 39%;
+  right: calc(-50px + 15%);
+}
+
+.input-cy2{
+  top: 60%;
+  right: calc(-50px + 15%);
+}
+
+.circuit-container{
+  background-color: #ffffff;
+  padding: 60px 200px 60px 20px;
+}
+
+.input-group-text {
+  background-color: #486076 !important;
+  color: #ffffff !important;
+}
+
+.input-group-unit {
+  background-color: transparent !important;
+  border: none !important;
+  color: #58595B !important;
+}
+
+.card-header{
+  background-color: #486076 !important;
+  color: #ffffff !important;
+  font-family: "SukhumvitSet-SemiBold" !important;
+}
+
+.card-text{
+  font-size: 10px;
+  font-family: "SukhumvitSet-Light";
+}
+
+@media only screen and (min-width: 1576px) {
+  .card-text{
+    font-size: 14px;
+  }
+}
+
+.ferrite-image {
+  width: 100%;
+  height: 33%;
+  object-fit: cover;
+  display: block;
+}
+
+.ferrite-container{
+  background-color: #ffffff;
+  padding: 60px 20px 60px 20px;
+  /* height: auto; */
+  /* position: relative; */
+}
+
+.inverter-image {
+  width: 20%;
+  height: 20%;
+  object-fit: cover;
+  display: block;
+}
+
+/* .input-ferrite-1{
+  top: 0%;
+  left: 28%;
+  margin-top: -43%;
+} */
+
+.overlay-ferrite-input {
+  /* top: -100%;
+  height: 200px !important; */
+  /* position: absolute; */
+  /* transform: translate(-50%, -50%);
+  font-size: 1rem;
+  width: 180px !important;
+  display: flex;
+  border-radius: 5px;
+  border: 1px solid #C9E4CD;
+  background-color: #F5F7F7 !important; */
+}
+
+/* @media only screen and (min-width: 1576px) {
+  .overlay-ferrite-input {
+    width: 180px !important;
+  }
+
+  .card-text{
+    font-size: 12px;
+  }
+} */
+
+/* .col{
+  height: auto;
+} */
+
+.ferrite-title-container{
+  border-radius: 10px; 
+  border: 1px solid rgba(135, 135, 135, 0.35);
+  /* background-color: #F7F7F9; */
+  background-color: #ffffff;
+  max-width: 440px;
+  color: #46566B !important;
+  font-family: "SukhumvitSet-SemiBold" !important;
+  font-size: 24px;
+  text-align: center;
+}
+
+.col3-container{
+  height: 33%;
+  align-content: center;
+}
+
+.image-wrapper {
+  height: 33%;
+  display: grid;
+  place-items: center;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-container{
+  height: 33% !important;
 }

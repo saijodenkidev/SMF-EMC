@@ -1,22 +1,35 @@
 import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import IndoorDetailPage from "./routes/indoor_detail";
+import OutdoorDetailPage from "./routes/outdoor_detail";
 import FerriteDetailPage from "./routes/ferrite_detail";
-// import AirTestPage from "./routes/air_test";
-// import AirSuggestionPage from "./routes/air_suggestion";
-import { AirDeatilContext } from "./components/air_detail_context";
+import MeasuringPage from "./routes/measuring";
+import IndoorSuggestionPage from "./routes/indoor_sugguest";
+import OutdoorSuggestionPage from "./routes/outdoor_sugguest";
+import FerriteSuggestionPage from "./routes/ferrite_suggest";
+
+import { AirDeatilContext } from "./components/airDetailContext";
 import NotFound from "./routes/not_found";
 import './App.css';
 
 function App() {
-  const [airDeatil, setAirDetail] = useState()
+  const [airDetail, setAirDetail] = useState()
   return (
-    <AirDeatilContext.Provider value={{airDeatil, setAirDetail}}>
+    <AirDeatilContext.Provider value={{airDetail, setAirDetail}}>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<IndoorDetailPage page={"indoor_detail"}/>}/>
+        <Route path="/" element={<IndoorDetailPage page={"air_detail"}/>}/>
 
-        <Route path="/ferrite_detail" element={<FerriteDetailPage page={"ferrite_detail"}/>}/>
+        <Route path="/indoor_detail" element={<IndoorDetailPage page={"air_detail"}/>}/>
+        <Route path="/outdoor_detail" element={<OutdoorDetailPage page={"air_detail"}/>}/>
+        <Route path="/ferrite_detail" element={<FerriteDetailPage page={"air_detail"}/>}/>
+
+        <Route path="/measuring" element={<MeasuringPage page={"measuring"}/>}/>
+
+        <Route path="/indoor_suggestion" element={<IndoorSuggestionPage page={"suggestion"}/>}/>
+        <Route path="/outdoor_suggestion" element={<OutdoorSuggestionPage page={"suggestion"}/>}/>
+        <Route path="/ferrite_suggestion" element={<FerriteSuggestionPage page={"suggestion"}/>}/>
+
 
         {/* <Route path="/air_detail" element={<AirDetailPage page={"air_detail"}/>}/>
 

@@ -3,44 +3,34 @@ import { useNavigate } from "react-router-dom";
 import { Col, Button, Form, Row } from "react-bootstrap";
 import Header from "../components/Header";
 import Nav from "../components/Nav";
-import { AirDeatilContext } from "../components/air_detail_context";
+import { AirDeatilContext } from "../components/airDetailContext";
 import PowerSupplyImage from "../assets/image/power_supply.png"
 import InverterBoardImage from "../assets/image/inverter_board.png"
-import FerriteCard from "../components/ferrite_card";
+import FerriteCard from "../components/FerriteCard";
 import IndoorBoardImage from "../assets/image/indoor_board.png"
 
 const FerriteDetailPage = (props) => {
   let navigate = useNavigate();
 
-  // const { setAirDetail } = useContext(AirDeatilContext)
-  const [air, setAir] = useState({
-    air1: '',
-    air2: '',
-    air3: '',
-    air4: '',
-    air5: '',
-  });
+  const { airDetail, setAirDetail } = useContext(AirDeatilContext)
+  const [ferrite, setFerrite] = useState(airDetail?.ferrite || {});
 
   const saveAirDetail = async () => {
-    // let param = {
-    //   ...air,
-    //   ...evaporator,
-    //   ...fanMoter,
-    //   ...refrigerant,
-    //   ...captubeRefri,
-    //   ...exvRefri,
-    //   ...txvRefri,
-    //   ...compRefri,
-    //   ...condensor
-    // }
-    // console.log('param ==> ', param)
-    // setAirDetail(param)
+    const updateAirDetail = {...airDetail, ferrite}
+    setAirDetail(updateAirDetail)
     alert('Save success');
-    navigate("/air_test")
+    navigate("/measuring")
+  };
+
+  const onChangeValue = (value,id) => {
+    console.log('onChangeValue ==>', id ,value)
+    setFerrite(prev => ({
+      ...prev,
+      [id]: value
+    }));
   };
 
   return (
-    // <AirDeatilContext.Provider value={{airDeatil, setAirDetail}}>
     <div className="main-bg">
       <Header />
       <Nav page={props.page} />
@@ -67,23 +57,14 @@ const FerriteDetailPage = (props) => {
       </div>
       <div className="body-container pt-xl-0">
         {/* <div className="img-container mx-0 px-3 px-xl-4"> */}
-        <div className="mx-0 px-3 px-xl-4">
-          {/* <img
-              src={FerriteImage}
-              className="ferrite-image"
-            /> */}
+        <div className="mx-0 px-3 px-xl-4 table-overflow">
+          <div style={{ backgroundColor: "#ffffff" }}>
           <div className="ferrite-container">
-            <div className="row overlay-ferrite-input">
-              <div className="col">
+            <div className="row flex-nowrap overlay-ferrite-input">
+              <div className="col" style={{minWidth: '200px'}}>
                 <div className="image-wrapper">
                   <img src={PowerSupplyImage} className="ferrite-image" />
                 </div>
-                {/* <img
-              src={FerriteImage}
-              className="ferrite-image"
-            /> */}
-
-                {/* <FerriteCard title="Ferrite core 1" style={"input-ferrite-1"}/> */}
               </div>
               <div className="col col-md-auto p-0" style={{ width: "50px" }}>
                 <div style={{ height: "33%", alignContent: "center" }}>
@@ -94,7 +75,12 @@ const FerriteDetailPage = (props) => {
               </div>
 
               <div className="col">
-                <FerriteCard title="Ferrite core 1" />
+                <FerriteCard
+                  cardId="core1"
+                  title="Ferrite core 1"
+                  value={ferrite}
+                  onChange={onChangeValue}
+                />
               </div>
 
               <div className="col col-md-auto p-0" style={{ width: "50px" }}>
@@ -114,7 +100,12 @@ const FerriteDetailPage = (props) => {
                     style={{width: "1.5px", height: "20px", backgroundColor: "#486076"}}
                   />
                 </div>
-                <FerriteCard title="Ferrite core 4" />
+                <FerriteCard
+                  cardId="core4"
+                  title="Ferrite core 4"
+                  value={ferrite}
+                  onChange={onChangeValue}
+                />
                 <div style={{ justifyItems: "center"}}>
                   <div
                     style={{width: "1.5px", height: "20px", backgroundColor: "#486076"}}
@@ -126,19 +117,19 @@ const FerriteDetailPage = (props) => {
               </div>
 
               <div className="col col-md-auto p-0" style={{ width: "50px" }}>
-                <div style={{ height: "33%", alignContent: "center" }}>
+                <div style={{ height: "30%", alignContent: "center" }}>
                   <div
                     style={{width: "100%", height: "1.5px", backgroundColor: "#486076"}}
                   />
                 </div>
                 <div style={{ height: "20px"}}/>
-                <div style={{ height: "33%", alignContent: "center" }}>
+                <div style={{ height: "30%", alignContent: "center" }}>
                   <div
                     style={{width: "100%", height: "1.5px", backgroundColor: "#486076"}}
                   />
                 </div>
                 <div style={{ height: "20px"}}/>
-                <div style={{ height: "33%", alignContent: "center" }}>
+                <div style={{ height: "30%", alignContent: "center" }}>
                   <div
                     style={{width: "100%", height: "1.5px", backgroundColor: "#486076"}}
                   />
@@ -146,27 +137,42 @@ const FerriteDetailPage = (props) => {
               </div>
 
               <div className="col">
-                <FerriteCard title="Ferrite core 2" />
+                <FerriteCard
+                  cardId="core2"
+                  title="Ferrite core 2"
+                  value={ferrite}
+                  onChange={onChangeValue}
+                />
                 <div style={{ height: "20px"}}/>
-                <FerriteCard title="Ferrite core 3" />
+                <FerriteCard
+                  cardId="core3"
+                  title="Ferrite core 3"
+                  value={ferrite}
+                  onChange={onChangeValue}
+                />
                 <div style={{ height: "20px"}}/>
-                <FerriteCard title="Ferrite core 5" />
+                <FerriteCard
+                  cardId="core5"
+                  title="Ferrite core 5"
+                  value={ferrite}
+                  onChange={onChangeValue}
+                />
               </div>
               
               <div className="col col-md-auto p-0" style={{ width: "50px" }}>
-                <div style={{ height: "33%", alignContent: "center" }}>
+                <div style={{ height: "30%", alignContent: "center" }}>
                   <div
                     style={{width: "100%", height: "1.5px", backgroundColor: "#486076"}}
                   />
                 </div>
                 <div style={{ height: "20px"}}/>
-                <div style={{ height: "33%", alignContent: "center" }}>
+                <div style={{ height: "30%", alignContent: "center" }}>
                   <div
                     style={{width: "100%", height: "1.5px", backgroundColor: "#486076"}}
                   />
                 </div>
                 <div style={{ height: "20px"}}/>
-                <div style={{ height: "33%", alignContent: "center" }}>
+                <div style={{ height: "30%", alignContent: "center" }}>
                   <div
                     style={{width: "100%", height: "1.5px", backgroundColor: "#486076"}}
                   />
@@ -194,15 +200,15 @@ const FerriteDetailPage = (props) => {
               </div>
             </div>
           </div>
+          </div>
         </div>
       </div>
-      {/* <div className="justify-content-end d-flex mx-4">
+      <div className="justify-content-end d-flex mx-4 py-3">
         <Button type="button" className="search-btn" onClick={() => saveAirDetail()}>
-          ตกลง
+          ถัดไป
         </Button>
-      </div> */}
+      </div>
     </div>
-    // </AirDeatilContext.Provider>
   );
 };
 

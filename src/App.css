@@ -145,10 +145,10 @@ body::-webkit-scrollbar-thumb:hover {
   /* cursor: pointer; */
 }
 
-/* .nav-btn:hover,
+.nav-btn:hover,
 .nav-btn:hover > .nav-bottom-border {
   background: linear-gradient(to right, #cccccc 0%, #ffffff 100%);
-} */
+}
 
 .nav-icon {
   height: 25px;
@@ -170,9 +170,9 @@ body::-webkit-scrollbar-thumb:hover {
   color: #15314B;
 }
 
-/* .nav-btn:hover > .nav-icon {
+.nav-btn:hover > .nav-icon {
   filter: grayscale(0) !important;
-} */
+}
 
 .chevron {
   position: absolute;
@@ -238,7 +238,7 @@ body::-webkit-scrollbar-thumb:hover {
   font-family: "SukhumvitSet-SemiBold";
 }
 
-.nav-sub-container > div:hover {
+.nav-sub-container > div:hover, .nav-sub-active{
   color: #b31117;
 }
 
@@ -1175,6 +1175,7 @@ body::-webkit-scrollbar-thumb:hover {
   background-color: #486076 !important;
   color: #ffffff !important;
   font-family: "SukhumvitSet-SemiBold" !important;
+  font-size: 14px;
 }
 
 .card-text{
@@ -1182,15 +1183,25 @@ body::-webkit-scrollbar-thumb:hover {
   font-family: "SukhumvitSet-Light";
 }
 
+.card-unit{
+  font-family: "SukhumvitSet-Light";
+  width: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
 @media only screen and (min-width: 1576px) {
   .card-text{
     font-size: 14px;
+  }
+  .card-header{
+    font-size: 16px !important;
   }
 }
 
 .ferrite-image {
   width: 100%;
-  height: 33%;
+  height: 30%;
   object-fit: cover;
   display: block;
 }
@@ -1200,6 +1211,7 @@ body::-webkit-scrollbar-thumb:hover {
   padding: 60px 20px 60px 20px;
   /* height: auto; */
   /* position: relative; */
+  display: inline-block
 }
 
 .inverter-image {
@@ -1208,39 +1220,6 @@ body::-webkit-scrollbar-thumb:hover {
   object-fit: cover;
   display: block;
 }
-
-/* .input-ferrite-1{
-  top: 0%;
-  left: 28%;
-  margin-top: -43%;
-} */
-
-.overlay-ferrite-input {
-  /* top: -100%;
-  height: 200px !important; */
-  /* position: absolute; */
-  /* transform: translate(-50%, -50%);
-  font-size: 1rem;
-  width: 180px !important;
-  display: flex;
-  border-radius: 5px;
-  border: 1px solid #C9E4CD;
-  background-color: #F5F7F7 !important; */
-}
-
-/* @media only screen and (min-width: 1576px) {
-  .overlay-ferrite-input {
-    width: 180px !important;
-  }
-
-  .card-text{
-    font-size: 12px;
-  }
-} */
-
-/* .col{
-  height: auto;
-} */
 
 .ferrite-title-container{
   border-radius: 10px; 
@@ -1255,12 +1234,12 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 .col3-container{
-  height: 33%;
+  height: 30%;
   align-content: center;
 }
 
 .image-wrapper {
-  height: 33%;
+  height: 30%;
   display: grid;
   place-items: center;
 }
@@ -1272,5 +1251,56 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 .card-container{
-  height: 33% !important;
+  height: 30% !important;
+  min-width: 200px !important;
+}
+
+.measuring-left-container{
+  background-color: #15324B;
+  color: #ffffff;
+  font-family: "SukhumvitSet-SemiBold" !important;
+  padding: 20px;
+  font-size: 20px;
+}
+
+.measuring-right-container{
+  background-color: #C7D2D9;
+  color: #48576C;
+  font-family: "SukhumvitSet-SemiBold" !important;
+  padding: 20px;
+  font-size: 20px;
+}
+
+.file-test-text{
+  width: 330px;
+  height: 38px;
+  background-color: #ffffff;
+  text-align: center;
+  align-content: center;
+}
+
+.note-text{
+  color: #48576C;
+  font-family: "SukhumvitSet-Light" !important;
+}
+
+.suggest-card-header{
+  background-color: #7DB4B8 !important;
+  color: #ffffff !important;
+  font-family: "SukhumvitSet-SemiBold" !important;
+}
+
+.suggest-card-container{
+  position: absolute !important;
+  /* max-width: 200px; */
+  z-index: 1;
+  right: 5%;
+  margin-top: 10px;
+  min-width: 200px !important;
+}
+
+.suggest-card-value{
+  margin-bottom: 0 !important;
+  text-align: end;
+  min-width: 50px;
 }

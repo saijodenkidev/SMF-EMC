@@ -1,19 +1,45 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Col, Button, Row } from "react-bootstrap";
+import { Col, Button, Row, Modal } from "react-bootstrap";
 import Header from "../components/Header";
 import Nav from "../components/Nav";
 import { AirDeatilContext } from "../components/airDetailContext";
+import { AirResultContext } from "../components/airResultContext";
+import { useGetAxios } from "../hook/useHook";
 
 const MeasuringPage = (props) => {
   let navigate = useNavigate();
 
   const { airDetail, setAirDetail } = useContext(AirDeatilContext)
+  const { airResult, setAirResult } = useContext(AirResultContext)
   // const [ferrite, setFerrite] = useState(airDetail?.ferrite || {});
+    const {response, error, loading, execute} = useGetAxios();
+  
+
+  useEffect(() => {
+
+    const { data } = response
+    console.log('data response ==> ', data)
+    if(data){
+      setAirResult(data)
+      navigate("/indoor_suggestion")
+    }
+
+  
+  }, [response.data])
 
   const saveAirDetail = async () => {
     // setAirDetail({...airDetail, ferrite})
-    navigate("/indoor_suggestion")
+    execute({
+      emcDetails: { airDetail },
+      emcTestResult: {
+        id: "string",
+        test_standard: "string",
+        measuring_point: "string",
+        phase: "string",
+        test_result_file: "string",
+      },
+    });
   };
 
 
@@ -71,6 +97,15 @@ const MeasuringPage = (props) => {
         </Button>
         </div>
       </div>
+        <Modal
+          show={loading}
+          backdrop="static"
+          keyboard="false"
+          centered
+          id="loading-modal"
+        >
+        <div className="loader"></div>
+      </Modal>
     </div>
   );
 };

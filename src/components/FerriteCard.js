@@ -2,7 +2,7 @@ function FerriteCard({ title, cardId, value, onChange, disable }) {
 
     const handleChangeValue = (e) => {
         const {value, id} = e.target
-        onChange(value, `${id}_${cardId}`);
+        onChange(value, id, cardId);
     };
 
     return (
@@ -16,7 +16,7 @@ function FerriteCard({ title, cardId, value, onChange, disable }) {
                 disabled={disable}
                 id="material"
                 className="col mx-1 p-0"
-                value={value?.[`material_${cardId}`] || ''}
+                value={value?.[`material`] || ''}
                 onChange={handleChangeValue}
             />
             <p className="card-unit"/>
@@ -28,7 +28,7 @@ function FerriteCard({ title, cardId, value, onChange, disable }) {
                 disabled={disable}
                 id="diameter"
                 className="col mx-1 p-0" 
-                value={value?.[`diameter_${cardId}`] || ''}
+                value={value?.[`diameter`] || ''}
                 onChange={handleChangeValue}
             />
             <p className="card-unit">mm.</p>
@@ -40,7 +40,7 @@ function FerriteCard({ title, cardId, value, onChange, disable }) {
                 disabled={disable}
                 id="tickness"
                 className="col mx-1 p-0"
-                value={value?.[`tickness_${cardId}`] || ''}
+                value={value?.[`tickness`] || ''}
                 onChange={handleChangeValue}
             />
             <p className="card-unit">mm.</p>
@@ -52,7 +52,7 @@ function FerriteCard({ title, cardId, value, onChange, disable }) {
                 disabled={disable}
                 id="length"
                 className="col mx-1 p-0"
-                value={value?.[`length_${cardId}`] || ''}
+                value={value?.[`length`] || ''}
                 onChange={handleChangeValue}
             />
             <p className="card-unit">mm.</p>
@@ -64,7 +64,7 @@ function FerriteCard({ title, cardId, value, onChange, disable }) {
                 disabled={disable}
                 id="number_of_turn"
                 className="col mx-1 p-0"
-                value={value?.[`number_of_turn_${cardId}`] || ''}
+                value={value?.[`number_of_turn`] || ''}
                 onChange={handleChangeValue}
             />
             <p className="card-unit"/>

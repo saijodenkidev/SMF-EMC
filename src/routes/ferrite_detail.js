@@ -13,21 +13,80 @@ const FerriteDetailPage = (props) => {
   let navigate = useNavigate();
 
   const { airDetail, setAirDetail } = useContext(AirDeatilContext)
-  const [ferrite, setFerrite] = useState(airDetail?.ferrite || {});
+  const isAirDetailNotEmpty = airDetail?.ferrite_core_positions > 0
+  // const [ferrite, setFerrite] = useState(airDetail?.ferrite_core_positions || initialItems);
+  const [core1, setCore1] = useState(isAirDetailNotEmpty ? airDetail?.ferrite_core_positions[0] : {
+    name: "core1",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core2, setCore2] = useState(isAirDetailNotEmpty ? airDetail?.ferrite_core_positions[1] : {
+    name: "core2",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core3, setCore3] = useState(isAirDetailNotEmpty ? airDetail?.ferrite_core_positions[2] : {
+    name: "core3",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core4, setCore4] = useState(isAirDetailNotEmpty ? airDetail?.ferrite_core_positions[3] : {
+    name: "core4",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core5, setCore5] = useState(isAirDetailNotEmpty ? airDetail?.ferrite_core_positions[4] : {
+    name: "core5",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
 
   const saveAirDetail = async () => {
-    const updateAirDetail = {...airDetail, ferrite}
+    const updateAirDetail = {
+      ...airDetail,
+      ferrite_core_positions: [core1, core2, core3, core4, core5],
+    };
+    console.log('first', updateAirDetail)
     setAirDetail(updateAirDetail)
-    alert('Save success');
+    alert('success');
     navigate("/measuring")
   };
 
-  const onChangeValue = (value,id) => {
-    console.log('onChangeValue ==>', id ,value)
-    setFerrite(prev => ({
-      ...prev,
-      [id]: value
-    }));
+  const onChangeValue = (value,id,cardId) => {
+    switch (cardId) {
+      case 'core1':
+        setCore1({ ...core1, [id]: value})
+        break;
+      case 'core2':
+        setCore2({ ...core2, [id]: value})
+        break;
+      case 'core3':
+        setCore3({ ...core3, [id]: value})
+        break;
+      case 'core4':
+        setCore4({ ...core1, [id]: value})
+        break;
+      case 'core5':
+        setCore5({ ...core1, [id]: value})
+        break;
+      default:
+        break;
+    }
   };
 
   return (
@@ -78,7 +137,7 @@ const FerriteDetailPage = (props) => {
                 <FerriteCard
                   cardId="core1"
                   title="Ferrite core 1"
-                  value={ferrite}
+                  value={core1}
                   onChange={onChangeValue}
                 />
               </div>
@@ -103,7 +162,7 @@ const FerriteDetailPage = (props) => {
                 <FerriteCard
                   cardId="core4"
                   title="Ferrite core 4"
-                  value={ferrite}
+                  value={core4}
                   onChange={onChangeValue}
                 />
                 <div style={{ justifyItems: "center"}}>
@@ -140,21 +199,21 @@ const FerriteDetailPage = (props) => {
                 <FerriteCard
                   cardId="core2"
                   title="Ferrite core 2"
-                  value={ferrite}
+                  value={core2}
                   onChange={onChangeValue}
                 />
                 <div style={{ height: "20px"}}/>
                 <FerriteCard
                   cardId="core3"
                   title="Ferrite core 3"
-                  value={ferrite}
+                  value={core3}
                   onChange={onChangeValue}
                 />
                 <div style={{ height: "20px"}}/>
                 <FerriteCard
                   cardId="core5"
                   title="Ferrite core 5"
-                  value={ferrite}
+                  value={core5}
                   onChange={onChangeValue}
                 />
               </div>

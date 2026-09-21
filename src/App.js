@@ -9,13 +9,16 @@ import OutdoorSuggestionPage from "./routes/outdoor_sugguest";
 import FerriteSuggestionPage from "./routes/ferrite_suggest";
 
 import { AirDeatilContext } from "./components/airDetailContext";
+import { AirResultContext } from "./components/airResultContext";
 import NotFound from "./routes/not_found";
 import './App.css';
 
 function App() {
   const [airDetail, setAirDetail] = useState()
+  const [airResult, setAirResult] = useState()
   return (
     <AirDeatilContext.Provider value={{airDetail, setAirDetail}}>
+    <AirResultContext.Provider value={{airResult, setAirResult}}>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<IndoorDetailPage page={"air_detail"}/>}/>
@@ -40,6 +43,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
+    </AirResultContext.Provider>
     </AirDeatilContext.Provider>
   );
 }

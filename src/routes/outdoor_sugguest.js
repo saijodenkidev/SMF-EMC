@@ -11,7 +11,7 @@ const OutdoorSuggestionPage = (props) => {
   let navigate = useNavigate();
 
   const { airDetail } = useContext(AirDeatilContext)
-  const [ outdoor ] = useState(airDetail?.outdoor || {});
+  const [ outdoor ] = useState(airDetail?.outdoor_emi_filter || {});
   console.log('outdoor ==> ', airDetail)
   const resSuggest = {
     outdoor_l1: '78.5',
@@ -59,8 +59,8 @@ const OutdoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'outdoor_cx1'
-                value={outdoor?.outdoor_cx1 ?? ''}
+                id= 'cx1_uf'
+                value={outdoor?.cx1_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -75,8 +75,8 @@ const OutdoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'outdoor_cx2'
-                value={outdoor?.outdoor_cx2 ?? ''}
+                id= 'cx2_uf'
+                value={outdoor?.cx2_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -91,8 +91,8 @@ const OutdoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'outdoor_l1'
-                value={outdoor?.outdoor_l1 ?? ''}
+                id= 'l1_uh'
+                value={outdoor?.l1_uh ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -107,8 +107,8 @@ const OutdoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'outdoor_cy1'
-                value={outdoor?.outdoor_cy1 ?? ''}
+                id= 'cy1_uf'
+                value={outdoor?.cy1_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -123,8 +123,8 @@ const OutdoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'outdoor_cy2'
-                value={outdoor?.outdoor_cy2 ?? ''}
+                id= 'cy2_uf'
+                value={outdoor?.cy2_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>

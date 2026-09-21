@@ -10,11 +10,11 @@ const IndoorDetailPage = (props) => {
   let navigate = useNavigate();
 
   const { airDetail, setAirDetail } = useContext(AirDeatilContext)
-  const [indoor, setIndoor] = useState(airDetail?.indoor || {});
+  const [indoor, setIndoor] = useState(airDetail?.indoor_emi_filter || {});
 
   const saveAirDetail = async () => {
     console.log('param ==> ', indoor)
-    setAirDetail({...airDetail,indoor})
+    setAirDetail({...airDetail,indoor_emi_filter: indoor})
     navigate("/outdoor_detail")
   };
 
@@ -63,8 +63,8 @@ const IndoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'indoor_cx1'
-                value={indoor?.indoor_cx1 ?? ''}
+                id= 'cx1_uf'
+                value={indoor?.cx1_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -79,8 +79,8 @@ const IndoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'indoor_cx2'
-                value={indoor?.indoor_cx2 ?? ''}
+                id= 'cx2_uf'
+                value={indoor?.cx2_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -95,8 +95,8 @@ const IndoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'indoor_l1'
-                value={indoor?.indoor_l1 ?? ''}
+                id= 'l1_uh'
+                value={indoor?.l1_uh ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -111,8 +111,8 @@ const IndoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'indoor_cy1'
-                value={indoor?.indoor_cy1 ?? ''}
+                id= 'cy1_uf'
+                value={indoor?.cy1_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -127,8 +127,8 @@ const IndoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'indoor_cy2'
-                value={indoor?.indoor_cy2 ?? ''}
+                id= 'cy2_uf'
+                value={indoor?.cy2_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">

@@ -11,7 +11,7 @@ const IndoorSuggestionPage = (props) => {
   let navigate = useNavigate();
 
   const { airDetail } = useContext(AirDeatilContext)
-  const [ indoor ] = useState(airDetail?.indoor || {});
+  const [ indoor ] = useState(airDetail?.indoor_emi_filter || {});
 
   const resSuggest = {
     indoor_l1: '44.5',
@@ -59,8 +59,8 @@ const IndoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'indoor_cx1'
-                value={indoor?.indoor_cx1 ?? ''}
+                id= 'cx1_uf'
+                value={indoor?.cx1_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -75,8 +75,8 @@ const IndoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'indoor_cx2'
-                value={indoor?.indoor_cx2 ?? ''}
+                id= 'cx2_uf'
+                value={indoor?.cx2_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -91,8 +91,8 @@ const IndoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'indoor_l1'
-                value={indoor?.indoor_l1 ?? ''}
+                id= 'l1_uh'
+                value={indoor?.l1_uh ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -107,8 +107,8 @@ const IndoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'indoor_cy1'
-                value={indoor?.indoor_cy1 ?? ''}
+                id= 'cy1_uf'
+                value={indoor?.cy1_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>
@@ -123,8 +123,8 @@ const IndoorSuggestionPage = (props) => {
                 type="text"
                 disabled
                 className="form-control"
-                id= 'indoor_cy2'
-                value={indoor?.indoor_cy2 ?? ''}
+                id= 'cy2_uf'
+                value={indoor?.cy2_uf ?? ''}
               />
               <div className="input-group-append">
                 <span className="input-group-text input-group-unit">uF</span>

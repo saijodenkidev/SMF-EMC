@@ -14,15 +14,47 @@ const FerriteSuggestionPage = (props) => {
   let navigate = useNavigate();
 
   const { airDetail, setAirDetail } = useContext(AirDeatilContext)
-  const [ferrite, setFerrite] = useState(airDetail?.ferrite || {});
+  const [core1, setCore1] = useState(airDetail?.ferrite_core_positions[0] || {
+    name: "core1",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core2, setCore2] = useState(airDetail?.ferrite_core_positions[1] || {
+    name: "core2",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core3, setCore3] = useState(airDetail?.ferrite_core_positions[2] || {
+    name: "core3",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core4, setCore4] = useState(airDetail?.ferrite_core_positions[3] || {
+    name: "core4",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
+  const [core5, setCore5] = useState(airDetail?.ferrite_core_positions[4] || {
+    name: "core5",
+    material: "",
+    diameter: '',
+    thickness: '',
+    length: '',
+    number_of_turns: '',
+  });
 
-  const onChangeValue = (value,id) => {
-    console.log('onChangeValue ==>', id ,value)
-    setFerrite(prev => ({
-      ...prev,
-      [id]: value
-    }));
-  };
   const mockFer1 = {
     material_core1: 10,
     diameter_core1: 220,
@@ -87,8 +119,7 @@ const FerriteSuggestionPage = (props) => {
                   disable
                   cardId="core1"
                   title="Ferrite core 1"
-                  value={ferrite}
-                  onChange={onChangeValue}
+                  value={core1}
                 />
                 <div style={{ height: "20px"}}/>
                 <SuggestionCard
@@ -125,8 +156,7 @@ const FerriteSuggestionPage = (props) => {
                   disable
                   cardId="core4"
                   title="Ferrite core 4"
-                  value={ferrite}
-                  onChange={onChangeValue}
+                  value={core4}
                 />
                 <div style={{ justifyItems: "center"}}>
                   <div
@@ -163,24 +193,21 @@ const FerriteSuggestionPage = (props) => {
                   disable
                   cardId="core2"
                   title="Ferrite core 2"
-                  value={ferrite}
-                  onChange={onChangeValue}
+                  value={core2}
                 />
                 <div style={{ height: "20px"}}/>
                 <FerriteCard
                   disable
                   cardId="core3"
                   title="Ferrite core 3"
-                  value={ferrite}
-                  onChange={onChangeValue}
+                  value={core3}
                 />
                 <div style={{ height: "20px"}}/>
                 <FerriteCard
                   disable
                   cardId="core5"
                   title="Ferrite core 5"
-                  value={ferrite}
-                  onChange={onChangeValue}
+                  value={core5}
                 />
               </div>
               

@@ -10,11 +10,11 @@ const OutdoorDetailPage = (props) => {
   let navigate = useNavigate();
 
   const { airDetail, setAirDetail } = useContext(AirDeatilContext)
-  const [outdoor, setOutdoor] = useState(airDetail?.outdoor || {});
+  const [outdoor, setOutdoor] = useState(airDetail?.outdoor_emi_filter || {});
 
   const saveAirDetail = async () => {
     console.log('param outdoor ==> ', outdoor)
-    setAirDetail({...airDetail, outdoor})
+    setAirDetail({...airDetail, outdoor_emi_filter: outdoor})
     navigate("/ferrite_detail")
   };
 
@@ -63,8 +63,8 @@ const OutdoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'outdoor_cx1'
-                value={outdoor?.outdoor_cx1 ?? ''}
+                id= 'cx1_uf'
+                value={outdoor?.cx1_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -79,8 +79,8 @@ const OutdoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'outdoor_cx2'
-                value={outdoor?.outdoor_cx2 ?? ''}
+                id= 'cx2_uf'
+                value={outdoor?.cx2_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -95,8 +95,8 @@ const OutdoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'outdoor_l1'
-                value={outdoor?.outdoor_l1 ?? ''}
+                id= 'l1_uh'
+                value={outdoor?.l1_uh ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -111,8 +111,8 @@ const OutdoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'outdoor_cy1'
-                value={outdoor?.outdoor_cy1 ?? ''}
+                id= 'cy1_uf'
+                value={outdoor?.cy1_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">
@@ -127,8 +127,8 @@ const OutdoorDetailPage = (props) => {
               <input
                 type="number"
                 className="form-control"
-                id= 'outdoor_cy2'
-                value={outdoor?.outdoor_cy2 ?? ''}
+                id= 'cy2_uf'
+                value={outdoor?.cy2_uf ?? ''}
                 onChange={handleChangeValue}
               />
               <div className="input-group-append">

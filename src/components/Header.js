@@ -10,7 +10,7 @@ const Header = () => {
   const navigate = useNavigate();
 
   const [openMenu, setOpenMenu] = useState(false);
-  const [reportOpen, setReportOpen] = useState(false);
+  const [airDetailOpen, setAirDetailOpen] = useState(false);
   const [standardOpen, setStandardOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
 
@@ -55,131 +55,59 @@ const Header = () => {
           opacity: openMenu ? 1 : 0,
         }}
       >
-        <div className="menu-list py-2" onClick={() => navigate("/")}>
+        {/* <div className="menu-list py-2" onClick={() => navigate("/")}>
           INDOOR UNIT
         </div>
         <div className="menu-list py-2" onClick={() => navigate("/outdoor_unit")}>
           OUTDOOR UNIT
-        </div>
+        </div> */}
         <div
           className="menu-list py-2"
           onClick={() => {
-            setHistoryOpen(!historyOpen);
-            setReportOpen(false);
-            setStandardOpen(false);
+            setAirDetailOpen(!airDetailOpen);
           }}
         >
-          ข้อมูลประวัติการทดสอบ
+          รายละเอียดเครื่องปรับอากาศ
           <div
             className="chevron"
             style={{
-              transform: historyOpen ? "rotate(90deg)" : "rotate(0deg)",
+              transform: airDetailOpen ? "rotate(90deg)" : "rotate(0deg)",
             }}
           ></div>
         </div>
         <div
           className="nav-list-container"
           style={{
-            visibility: historyOpen ? "visible" : "hidden",
-            maxHeight: historyOpen ? "100%" : 0,
+            visibility: airDetailOpen ? "visible" : "hidden",
+            maxHeight: airDetailOpen ? "100%" : 0,
           }}
         >
           <div
             onClick={() => {
-              navigate("/history_indoor_unit");
-              setHistoryOpen(false);
+              navigate("/indoor_detail");
+              setAirDetailOpen(false);
+              setOpenMenu(false);
             }}
           >
-            INDOOR UNIT
+            Indoor EMI Filter 
           </div>
           <div
             onClick={() => {
-              navigate("/history_outdoor_unit");
-              setHistoryOpen(false);
+              navigate("/outdoor_detail");
+              setAirDetailOpen(false);
+              setOpenMenu(false);
             }}
           >
-            OUTDOOR UNIT
-          </div>
-        </div>
-        <div
-          className="menu-list py-2"
-          onClick={() => {
-            setHistoryOpen(false);
-            setReportOpen(!reportOpen);
-            setStandardOpen(false);
-          }}
-        >
-          รายงานการผลิตเครื่องปรับอากาศ
-          <div
-            className="chevron"
-            style={{
-              transform: reportOpen ? "rotate(90deg)" : "rotate(0deg)",
-            }}
-          ></div>
-        </div>
-        <div
-          className="nav-list-container"
-          style={{
-            visibility: reportOpen ? "visible" : "hidden",
-            maxHeight: reportOpen ? "100%" : 0,
-          }}
-        >
-          <div
-            onClick={() => {
-              navigate("/report_indoor_unit");
-              setReportOpen(false);
-            }}
-          >
-            INDOOR UNIT 
+            Outdoor EMI Filter
           </div>
           <div
             onClick={() => {
-              navigate("/report_outdoor_unit");
-              setReportOpen(false);
+              navigate("/ferrite_detail");
+              setAirDetailOpen(false);
+              setOpenMenu(false);
             }}
           >
-            OUTDOOR UNIT
-          </div>
-        </div>
-
-                <div
-          className="menu-list py-2"
-          onClick={() => {
-            setHistoryOpen(false);
-            setReportOpen(false);
-            setStandardOpen(!standardOpen);
-          }}
-        >
-          เพิ่มข้อมูลเครื่องปรับอากาศ
-          <div
-            className="chevron"
-            style={{
-              transform: standardOpen ? "rotate(90deg)" : "rotate(0deg)",
-            }}
-          ></div>
-        </div>
-        <div
-          className="nav-list-container"
-          style={{
-            visibility: standardOpen ? "visible" : "hidden",
-            maxHeight: standardOpen ? "100%" : 0,
-          }}
-        >
-          <div
-            onClick={() => {
-              navigate("/std_indoor_unit");
-              setStandardOpen(false);
-            }}
-          >
-            INDOOR UNIT 
-          </div>
-          <div
-            onClick={() => {
-              navigate("/std_outdoor_unit");
-              setStandardOpen(false);
-            }}
-          >
-            OUTDOOR UNIT
+            Ferrite core position
           </div>
         </div>
        
